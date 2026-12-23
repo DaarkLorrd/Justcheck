@@ -1304,7 +1304,7 @@ function toggleCart(){
 }
 
 // ── CHECKOUT: delivery details → order summary → Paystack ──────────────
-const NG_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT (Abuja)','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara','Outside Nigeria'];
+const NG_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT (Abuja)','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara','Abroad (outside Nigeria)'];
 
 // SHIPPING RATES (₦). Add a state and its price to charge that amount at checkout, for example:  'Lagos': 3500,
 // Any state NOT listed here tells the customer: "Shipping will be announced later, once we verify your address."
@@ -1317,7 +1317,21 @@ const jcId = id => document.getElementById(id);
 // Signed-in Google user, or null. Safe even if the Firebase script was blocked or failed to load.
 function jcUser(){ try { return auth.currentUser || null; } catch(e){ return null; } }
 const cartSubtotal = () => cart.reduce((a,i)=>a+i.product.price*i.qty,0);
-const placeName = st => st === 'Outside Nigeria' ? 'your country' : st;
+const HOME_STATE = 'Lagos';                 // orders ship from here
+const ABROAD = 'Abroad (outside Nigeria)';
+const zoneName = st => st === ABROAD ? 'abroad' : 'outside Lagos';   // wording when a fee isn't set yet
+
+// Label for the shipping row: "Delivery within Lagos", "Shipping to Kano", "Shipping outside Lagos"
+function shipLabel(st, known){
+  if(st === HOME_STATE) return 'Delivery within Lagos';
+  return known ? 'Shipping to ' + st : 'Shipping ' + zoneName(st);
+}
+// What we tell the customer when no fee is set for their location (HTML). Phone is optional.
+function shipPendingText(st, phone){
+  const ph = phone ? ` on <strong>${jcEsc(phone)}</strong>` : '';
+  if(st === HOME_STATE) return `Your delivery fee within <strong>Lagos</strong> will be confirmed with you by phone${ph} before dispatch.`;
+  return `Shipping <strong>${zoneName(st)}</strong> will be <strong>announced later</strong>, once we verify your delivery address. We'll contact you${ph} with the exact cost before dispatching.`;
+}
 function jcEsc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function shippingInfo(state){
@@ -1344,14 +1358,15 @@ function updateShippingUI(){
     box.innerHTML = '🚚 Select your state to see the shipping cost.';
   } else if(info.known){
     box.className = 'dlv-ship';
+    const lbl = jcEsc(shipLabel(st, true));
     box.innerHTML = info.fee
-      ? `🚚 Shipping to <strong>${jcEsc(st)}</strong>: <strong>${fp(info.fee)}</strong>. This is added to your total.`
-      : `🚚 Shipping to <strong>${jcEsc(st)}</strong> is <strong>free</strong>.`;
+      ? `🚚 ${lbl}: <strong>${fp(info.fee)}</strong>. This is added to your total.`
+      : `🚚 ${lbl} is <strong>free</strong>.`;
     line = info.fee ? fp(info.fee) : 'Free';
     total = sub + info.fee;
   } else {
     box.className = 'dlv-ship tbc';
-    box.innerHTML = `🚚 Shipping to <strong>${jcEsc(placeName(st))}</strong> will be <strong>announced later</strong>, once we verify your delivery address. We'll contact you with the exact cost before dispatching. You only pay for your items now.`;
+    box.innerHTML = `🚚 ${shipPendingText(st)} You only pay for your items now.`;
     line = 'To be confirmed';
   }
   jcId('dlvSubtotal').textContent = fp(sub);
@@ -1414,16 +1429,15 @@ function openConfirm(){
   if(!deliveryInfo){ openDelivery(); return; }
   if(jcId('cartDrawer').classList.contains('open')) toggleCart();
   const d = deliveryInfo, t = checkoutTotals();
-  const where = jcEsc(placeName(d.state));
   const rows = cart.map(i => `
     <div class="confirm-item">
       <span>${jcEsc(i.product.name)} ${jcEsc(i.product.color)} · ${jcEsc(i.size)} ×${i.qty}</span>
       <span>${fp(i.product.price*i.qty)}</span>
     </div>`).join('');
   const shipRow = t.ship.known
-    ? `<div class="confirm-item"><span>Shipping to ${jcEsc(d.state)}</span><span>${t.shipFee ? fp(t.shipFee) : 'Free'}</span></div>`
-    : `<div class="confirm-item"><span>Shipping to ${where}</span><span style="color:var(--gold)">To be confirmed</span></div>`;
-  const note = t.ship.known ? '' : `<div class="confirm-dlv-note">🚚 Shipping to <strong>${where}</strong> will be announced later, once we verify your delivery address. We'll contact you on <strong>${jcEsc(d.phone)}</strong> with the exact cost. You only pay for your items now.</div>`;
+    ? `<div class="confirm-item"><span>${jcEsc(shipLabel(d.state, true))}</span><span>${t.shipFee ? fp(t.shipFee) : 'Free'}</span></div>`
+    : `<div class="confirm-item"><span>${jcEsc(shipLabel(d.state, false))}</span><span style="color:var(--gold)">To be confirmed</span></div>`;
+  const note = t.ship.known ? '' : `<div class="confirm-dlv-note">🚚 ${shipPendingText(d.state, d.phone)} You only pay for your items now.</div>`;
   jcId('confirmBoxInner').innerHTML = `
     <button class="confirm-x" onclick="closeConfirm()">✕</button>
     <div class="dlv-step">Step 2 of 2</div>
@@ -1544,7 +1558,7 @@ async function completeOrderAfterPayment(ref, email, paystackRef){
       total: t.payNow,
       method: 'Paystack',
       status: 'Payment Received',
-      tracking_notes: shipKnown ? null : 'Shipping fee will be announced once we verify your delivery address. We will contact you.'
+      tracking_notes: shipKnown ? null : (d.state === HOME_STATE ? 'Your delivery fee will be confirmed with you by phone before dispatch.' : 'Shipping fee will be announced once we verify your delivery address. We will contact you.')
     });
   }
 
@@ -1575,7 +1589,7 @@ async function completeOrderAfterPayment(ref, email, paystackRef){
 
   const shipText = shipKnown
     ? (t.shipFee ? `Shipping of <strong>${fp(t.shipFee)}</strong> was included in your payment.` : 'Shipping to your location is free.')
-    : `Shipping to <strong>${jcEsc(placeName(d.state))}</strong> will be announced later, once we verify your address. We'll contact you on <strong>${jcEsc(d.phone)}</strong>.`;
+    : shipPendingText(d.state, d.phone);
 
   jcId('confirmBoxInner').innerHTML = `
     <button class="confirm-x" onclick="closeConfirm()">✕</button>
