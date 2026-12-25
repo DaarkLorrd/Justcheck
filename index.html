@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JUST CHECK — Just Check. Try it on.</title>
 <meta name="description" content="Premium streetwear from Lagos to the world. Shirts, shorts, sweatshirts and hoodies. Just Check. Try it on.">
-<!-- Browser-tab icon + phone home-screen icon = the Just Check logo -->
-<link rel="icon" type="image/jpeg" href="https://i.imgur.com/pHnkue2.jpeg">
-<link rel="apple-touch-icon" href="https://i.imgur.com/pHnkue2.jpeg">
-<!-- Link preview (WhatsApp, Instagram, Facebook, iMessage, Telegram, X) = the Just Check logo -->
+<!-- Browser-tab icon + phone home-screen icon = the Just Check logo (files are stored on justcheck.shop itself, so no outside site can block them) -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Link preview (WhatsApp, Instagram, Facebook, iMessage, Telegram, X) = the Just Check logo, also stored on justcheck.shop -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Just Check">
 <meta property="og:title" content="Just Check — Premium Streetwear from Lagos">
 <meta property="og:description" content="Shirts, shorts, sweatshirts and hoodies. Just Check. Try it on.">
-<meta property="og:image" content="https://i.imgur.com/pHnkue2.jpeg">
-<meta property="og:image:alt" content="Just Check logo">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://justcheck.shop/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Just Check Clothing Co. logo">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Just Check — Premium Streetwear from Lagos">
 <meta name="twitter:description" content="Shirts, shorts, sweatshirts and hoodies. Just Check. Try it on.">
-<meta name="twitter:image" content="https://i.imgur.com/pHnkue2.jpeg">
+<meta name="twitter:image" content="https://justcheck.shop/og-image.jpg">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HEPYBVVW0C"></script>
 <!-- Paystack -->
@@ -191,7 +194,7 @@ img{display:block;max-width:100%}button{font-family:var(--fb)}
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:28px 48px;transition:padding var(--t),background var(--t),border-color var(--t);border-bottom:1px solid transparent}
 .nav.stuck{padding:16px 48px;background:rgba(12,12,12,.96);backdrop-filter:blur(24px);border-color:var(--border-d)}
-.nav-logo img{height:34px;object-fit:contain}
+.nav-logo img{height:36px;width:auto;object-fit:contain}
 .nav-links{display:flex;gap:40px;list-style:none}
 .nav-links a{color:rgba(247,246,242,.6);text-decoration:none;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:400;transition:color var(--fast);position:relative;padding-bottom:2px}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width var(--t)}
@@ -492,7 +495,7 @@ img{display:block;max-width:100%}button{font-family:var(--fb)}
 /* FOOTER */
 footer{background:var(--ink);border-top:1px solid rgba(247,246,242,.05);padding:64px 48px 32px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1440px;margin:0 auto 56px}
-.foot-logo{height:32px;object-fit:contain;margin-bottom:20px;display:block}
+.foot-logo{height:60px;width:auto;object-fit:contain;margin-bottom:20px;display:block}
 .foot-p{font-size:12px;color:var(--muted);line-height:1.9;max-width:260px}
 .foot-col-h{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
 .foot-links{list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -525,7 +528,7 @@ footer{background:var(--ink);border-top:1px solid rgba(247,246,242,.05);padding:
 .auth-bg{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1500;opacity:0;pointer-events:none;transition:opacity var(--t);display:flex;align-items:center;justify-content:center;padding:24px}
 .auth-bg.open{opacity:1;pointer-events:all}
 .auth-box{background:#111;max-width:420px;width:100%;padding:52px 44px;text-align:center;position:relative}
-.auth-logo{height:36px;object-fit:contain;margin:0 auto 28px;display:block}
+.auth-logo{height:56px;width:auto;object-fit:contain;margin:0 auto 28px;display:block}
 .auth-title{font-family:var(--fd);font-size:32px;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
 .auth-sub{font-size:12px;color:rgba(247,246,242,.5);line-height:1.8;margin-bottom:32px}
 .auth-google-btn{width:100%;padding:14px;background:var(--paper);color:var(--ink);border:none;font-family:var(--fb);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:all var(--fast);display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
@@ -689,7 +692,7 @@ body.festive .hero-badge{background:#8f1d1d;color:#f4e3b2;box-shadow:inset 0 0 0
 
 <!-- NAV -->
 <nav class="nav" id="nav">
-  <a href="#home" class="nav-logo"><img src="https://i.imgur.com/pHnkue2.jpeg" alt="Just Check"></a>
+  <a href="#home" class="nav-logo"><img src="logo-mark.png" alt="Just Check" width="244" height="184"></a>
   <ul class="nav-links">
     <li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li>
     <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
@@ -871,7 +874,7 @@ body.festive .hero-badge{background:#8f1d1d;color:#f4e3b2;box-shadow:inset 0 0 0
 <!-- FOOTER -->
 <footer>
   <div class="foot-top">
-    <div><img class="foot-logo" src="https://i.imgur.com/pHnkue2.jpeg" alt="Just Check"><p class="foot-p">Premium streetwear from Lagos to the world. Just Check. Try it on.</p></div>
+    <div><img class="foot-logo" src="logo-full.png" alt="Just Check Clothing Co." width="645" height="191"><p class="foot-p">Premium streetwear from Lagos to the world. Just Check. Try it on.</p></div>
     <div><div class="foot-col-h">Navigate</div><ul class="foot-links"><li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><div class="foot-col-h">Info</div><ul class="foot-links"><li><a href="javascript:void(0)" onclick="openSG()">Size Guide</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
     <div><div class="foot-col-h">Contact</div><ul class="foot-links"><li><a href="https://wa.me/2347082448928" target="_blank">Customer Care</a></li><li><a href="#">Secure Checkout</a></li><li><a href="https://www.instagram.com/justcheckclothing.co" target="_blank">Instagram</a></li><li><a href="https://www.tiktok.com/@justcheckclothing.co" target="_blank">TikTok</a></li></ul></div>
@@ -1021,7 +1024,7 @@ body.festive .hero-badge{background:#8f1d1d;color:#f4e3b2;box-shadow:inset 0 0 0
 <div class="auth-bg" id="authBg" onclick="closeAuthOut(event)">
   <div class="auth-box">
     <button class="auth-x" onclick="closeAuthModal()">✕</button>
-    <img class="auth-logo" src="https://i.imgur.com/pHnkue2.jpeg" alt="Just Check">
+    <img class="auth-logo" src="logo-full.png" alt="Just Check Clothing Co." width="645" height="191">
     <div class="auth-title">Welcome</div>
     <p class="auth-sub">Sign in to save your orders, track your purchases, and get early access to new drops.</p>
     <button class="auth-google-btn" onclick="signInGoogle()">
